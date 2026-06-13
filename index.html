@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard XI TJKT 2</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+.siswa-photo{
+  width:120px;
+  height:120px;
+  overflow:hidden;
+  border-radius:12px;
+}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#f5f5f5;
+  color:#111;
+}
+
+/* HEADER */
+
+.header{
+    position: relative;
+    overflow: hidden;
+    color: white;
+    border-radius: 0 0 20px 20px;
+    padding: 0;
+}
+
+.header::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1;
+}
+
+.header img{
+    width: 100%;
+    height: 650px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(70%);
+}
+
+.header-content{
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    width: calc(100% - 40px);
+    z-index: 2;
+}
+
+.school-badge{
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.header-content h1{
+    font-size: 42px;
+    font-weight: 800;
+    margin:10px 0;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.header-content p{
+    font-size: 20px;
+    margin: 0 0 15px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.year-badge{
+    display: inline-block;
+    padding: 10px 18px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    font-size: 16px;
+}
+
+/* TABS */
+
+.tabs-wrapper{
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid #ddd;
+}
+
+.tabs{
+  display:flex;
+  justify-content: space-around;
+  align-self: center;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.tab{
+  flex: 1;
+  text-align: center;
+  border: none;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+  white-space:nowrap;
+}
+
+.tab.active{
+  color:#6C3EF0;
+  border-bottom:2px solid #6C3EF0;
+}
+
+/* CONTENT */
+
+.content{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+  margin-top:0;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+/* STATS */
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;
+  margin-bottom:20px;
+}
+
+.stat-card{
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+}
+
+.stat-num{
+  font-size:30px;
+  font-weight:700;
+}
+
+/* WALI */
+
+.wali-card{
+  background:white;
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:20px;
+}
+
+.wali-avatar{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6C3EF0,#C084FC);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+}
+
+/* SECTION */
+
+.section-title{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+/* STRUKTUR */
+
+.struktur-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.struktur-card{
+  border-radius:16px;
+  padding:16px;
+  color:white;
+  text-align:center;
+}
+
+.s-ketua{
+  background:linear-gradient(135deg,#6C3EF0,#9B6BFF);
+}
+
+.s-sekretaris{
+  background:linear-gradient(135deg,#EC4899,#F472B6);
+}
+
+.s-bendahara{
+  background:linear-gradient(135deg,#F59E0B,#FCD34D);
+}
+
+/* SISWA */
+
+.siswa-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:14px;
+}
+
+.siswa-card{
+  background:#fff;
+  border-radius: 20px;
+  padding: 16px;
+  text-align: left;
+  height: auto;
+}
+
+.siswa-photo{
+  height: 100px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  margin: 0 auto;
+}
+
+.siswa-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.no-absen{
+  position:absolute;
+  top:8px;
+  left:8px;
+  padding:3px 8px;
+  border-radius:8px;
+  background:rgba(0,0,0,.25);
+  font-size:11px;
+}
+
+.siswa-info{
+  padding:12px;
+}
+
+.siswa-name{
+  font-size:14px;
+  font-weight:700;
+}
+
+.siswa-nis{
+  margin-top:4px;
+  font-size:12px;
+  color:#666;
+}
+
+.siswa-badge{
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 8px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:600;
+}
+
+/* SEARCH */
+
+.search-bar{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  margin-bottom:14px;
+  outline:none;
+  position:sticky;
+  top:70px;
+  z-index:5;
+  background:white;
+}
+
+/* JADWAL */
+
+.jadwal-item{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:white;
+  padding:15px;
+  border-radius:16px;
+  margin-bottom:12px;
+}
+
+.jadwal-day{
+  min-width:55px;
+  height:55px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+}
+
+.jadwal-detail{
+  flex:1;
+}
+
+.jadwal-mapel{
+  font-weight:700;
+}
+
+.jadwal-guru{
+  color:#666;
+  font-size:13px;
+  margin-top:3px;
+}
+
+.jadwal-time{
+  background:#f3f4f6;
+  padding:6px 10px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+}
+
+  /* PENGUMUMAN */
+  
+  .pengumuman-list,
+  .kegiatan-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  
+  .peng-card,
+  .kegiatan-card{
+    background:white;
+    padding:16px;
+    border-radius:16px;
+  }
+  
+  /* BUTTON */
+  
+  .btn-more{
+    width:100%;
+    margin-top:16px;
+    border:none;
+    border-radius:14px;
+    background:#6C3EF0;
+    color:white;
+    padding:12px;
+    cursor:pointer;
+    font-weight:700;
+  }
+  
+  .header{
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    color: white;
+}
+
+.header img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.header::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.15);
+    z-index: 1;
+}
+
+.header-content{
+    position: absolute;
+    top: 5px;
+    left: 20px;
+    z-index: 2;
+}
+
+.header-content h1{
+    font-size: 42px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.header-content p{
+    font-size: 20px;
+    margin: 0;
+}
+
+.school-badge{
+    font-size: 12px;
+    padding: 10px 18px;
+    margin-bottom: 5px;
+}
+  
+  </style>
+  </head>
+  
+  <body>
+  
+<div class="header">
+
+    <img src="Website TJKT 2/images/foto.jpeg">
+
+    <div class="header-content">
+
+        <div class="school-badge">
+            SMK TI Kartika Cendekia
+        </div>
+
+        <h1>XI TJKT 2</h1>
+
+        <p>Teknik Jaringan Komputer dan Telekomunikasi</p>
+
+        <div class="school-badge">
+            Tahun Ajaran 2026/2027
+        </div>
+
+    </div>
+
+</div>
+
+<div class="tabs-wrapper">
+    <div class="tabs">
+
+    <button class="tab active"
+    onclick="showPage('ringkasan',this)">
+    Ringkasan
+    </button>
+
+    <button class="tab"
+    onclick="showPage('siswa',this)">
+    Siswa
+    </button>
+
+    <button class="tab"
+    onclick="showPage('jadwal',this)">
+    Jadwal
+    </button>
+
+    <button class="tab"
+    onclick="showPage('pengumuman',this)">
+    Pengumuman
+    </button>
+
+    <button class="tab"
+    onclick="showPage('kegiatan',this)">
+    Kegiatan
+    </button>
+
+  </div>
+</div>
+
+<div class="content">
+
+<!-- RINGKASAN -->
+
+<div id="page-ringkasan" class="page active">
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<div class="stat-num">36</div>
+<div>Total Siswa</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-num">15</div>
+<div>Jadwal</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-num">3</div>
+<div>Pengumuman</div>
+</div>
+
+</div>
+
+<div class="wali-card">
+
+<div class="wali-avatar">BU</div>
+
+<div>
+<strong>Bu Citra</strong><br>
+Wali Kelas
+</div>
+
+</div>
+
+<div class="section-title">
+Struktur Kelas
+</div>
+
+<div class="struktur-grid">
+
+<div class="struktur-card s-ketua">
+<div>Ketua</div>
+<strong>RAFFA ALVIAN SAPUTRA</strong>
+</div>
+
+<div class="struktur-card s-sekretaris">
+<div>Sekretaris</div>
+<strong>CHANIFA NUR JANNATI</strong>
+</div>
+
+<div class="struktur-card s-bendahara">
+<div>Bendahara</div>
+<strong>ARLINA ZULIYANTO</strong>
+</div>
+
+</div>
+
+<div id="preview-siswa" class="siswa-grid"></div>
+
+<button class="btn-more"
+onclick="showPage('siswa',document.querySelectorAll('.tab')[1])">
+Lihat Semua Siswa
+</button>
+
+</div>
+
+<!-- SISWA -->
+
+<div id="page-siswa" class="page">
+
+<input
+class="search-bar"
+id="search-siswa"
+placeholder="Cari siswa..."
+oninput="filterSiswa()"
+/>
+
+<div id="siswa-count"></div>
+
+<br>
+
+<div id="all-siswa" class="siswa-grid"></div>
+
+</div>
+
+<!-- JADWAL -->
+
+<div id="page-jadwal" class="page">
+
+<div class="section-title">
+Jadwal Pelajaran
+</div>
+
+<div id="jadwal-list"></div>
+
+</div>
+
+<!-- PENGUMUMAN -->
+
+<div id="page-pengumuman" class="page">
+
+<div class="pengumuman-list">
+
+<div class="peng-card">
+<strong>UAS Genap</strong>
+<p>3 - 14 Juni 2026</p>
+</div>
+
+<div class="peng-card">
+<strong>Pengumpulan Tugas</strong>
+<p>23 Mei 2026</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- KEGIATAN -->
+
+<div id="page-kegiatan" class="page">
+
+<div class="kegiatan-list">
+
+<div class="kegiatan-card">
+<strong>LKS Jaringan</strong>
+<p>28 Mei 2026</p>
+</div>
+
+<div class="kegiatan-card">
+<strong>Studi Industri</strong>
+<p>25 Juni 2026</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const SISWA = [
+  {no:1,nama:"ABY NUWAHMI",nis:"240101322",gender:"L",foto:"website TJKT 2/images/aby.jpg"},
+  {no:2,nama:"ADE MUHAMMAD SYARIFUDIN",nis:"240101323",gender:"L",foto:"website TJKT 2/images/ade.jpg"},
+  {no:3,nama:"ADE WAHYU PRATAMA",nis:"240101324",gender:"L",foto:"website TJKT 2/images/ade w.jpg"},,
+  {no:4,nama:"ALDO PRASETYO",nis:"240101325",gender:"L",foto:"website TJKT 2/images/aldo.jpg"},
+  {no:5,nama:"ALFINZA NOVAL WIDIYANTO",nis:"240101326",gender:"L",foto:"website TJKT 2/images/alfinza.jpg"},
+  {no:6,nama:"ALVIRA KHOIRURRISKA",nis:"240101327",gender:"P",foto:"website TJKT 2/images/alvira.jpg"},
+  {no:7,nama:"ARLINA ZULIYANTO",nis:"240101328",gender:"P",foto:"website TJKT 2/images/arlina.jpg"},
+  {no:8,nama:"ARZAQIL ABDAN",nis:"240101329",gender:"L",foto:"website TJKT 2/images/arzaqil.jpg"},
+  {no:9,nama:"AZZAM DWI DHARMAWAN RAHMAN",nis:"240101330",gender:"L",foto:"website TJKT 2/images/azzam.jpg"},
+  {no:10,nama:"CANDRA WALUYO",nis:"240101331",gender:"L",foto:"website TJKT 2/images/candra.jpg"},
+  {no:11,nama:"CATUR PUTRA PRADANA",nis:"240101332",gender:"L",foto:"website TJKT 2/images/catur.jpg"},
+  {no:12,nama:"CHANIFA NUR JANNATI",nis:"240101333",gender:"P",foto:"website TJKT 2/images/canifa.jpg"},
+  {no:13,nama:"DESGA ANDRIAN PUTRA",nis:"240101334",gender:"L",foto:"Website TJKT 2/images/desga.jpg"},
+  {no:14,nama:"DUWIK SUPRIHATIN",nis:"240101335",gender:"P",foto:"website TJKT 2/images/duwik.jpg"},
+  {no:15,nama:"ELOK DINA NUR FARIDAH",nis:"240101336",gender:"P",foto:"website TJKT 2/images/elok.jpg"},
+  {no:16,nama:"FACHRI REZZA KUSUMA",nis:"240101337",gender:"L",foto:"website TJKT 2/images/reza.jpg"},
+  {no:17,nama:"FAHDANIYA ECCA RAHMADANI",nis:"240101338",gender:"P",foto:"website TJKT 2/images/eca.jpg"},
+  {no:18,nama:"HANAA ZHARIFAH ZAHRA",nis:"240101340",gender:"P",foto:"website TJKT 2/images/hana.jpg"},
+  {no:19,nama:"IRFAN MUVIDA",nis:"240101341",gender:"L",foto:"website TJKT 2/images/irfan.jpg"},
+  {no:20,nama:"KATON RESTU AJIE",nis:"240101339",gender:"L",foto:"website TJKT 2/images/katon.jpg"},
+  {no:21,nama:"KHORINA WAHYU SARDJIATI",nis:"240101342",gender:"P",foto:"website TJKT 2/images/khorina.jpg"},
+  {no:22,nama:"LANTIP PAMBUDI",nis:"240101343",gender:"L",foto:"website TJKT 2/images/lantip.jpg"},
+  {no:23,nama:"LUUT DHADING PRATAMA",nis:"240101344",gender:"L",foto:"website TJKT 2/images/luut.jpg"},
+  {no:24,nama:"MUCHAMAD NUR FAQIH",nis:"240101345",gender:"L",foto:"website TJKT 2/images/faqih.jpg"},
+  {no:25,nama:"MUCHAMMAD ABDUL AZIZ",nis:"240101346",gender:"L",foto:"website TJKT 2/images/aziz.jpg"},
+  {no:26,nama:"MUHAMMAD FADHLI ARIFIN",nis:"240101347",gender:"L",foto:"website TJKT 2/images/fadli.jpg"},
+  {no:27,nama:"MUHAMMAD FARDHAN RAMDHANI",nis:"240101348",gender:"L",foto:"website TJKT 2/images/fardhan.jpg"},
+  {no:28,nama:"MUHAMMAD KEVIN NAUFALI",nis:"240101349",gender:"L",foto:"website TJKT 2/images/kevin.jpg"},
+  {no:29,nama:"MUHAMMAD NUR FUADY",nis:"240101350",gender:"L",foto:"website TJKT 2/images/fuady.jpg"},
+  {no:30,nama:"NUR HIDAYAT",nis:"240101351",gender:"L",foto:"website TJKT 2/images/dayat.jpg"},
+  {no:31,nama:"NUR LAELA RAMADANTI",nis:"240101352",gender:"P",foto:"website TJKT 2/images/nur.jpg"},
+  {no:32,nama:"NUROHMAN SETIAWAN",nis:"240101353",gender:"L",foto:"website TJKT 2/images/nurohman.jpg"},
+  {no:33,nama:"PETER HENDRA JAYA",nis:"240101354",gender:"L",foto:"website TJKT 2/images/peter.jpg"},
+  {no:34,nama:"RAFFA ALVIAN SAPUTRA",nis:"240101355",gender:"L",foto:"website TJKT 2/images/raffa.jpg"},
+  {no:35,nama:"ROSYID NUGROHO",nis:"240101356",gender:"L",foto:"website TJKT 2/images/rosyid.jpg"},
+  {no:36,nama:"TERIS MAYAR REPI",nis:"240101357",gender:"P",foto:"website TJKT 2/images/teris.jpg"},
+];
+
+/* =========================
+   WARNA
+========================= */
+
+const COLORS_L = [
+"linear-gradient(135deg,#4F46E5,#818CF8)",
+"linear-gradient(135deg,#0891B2,#38BDF8)",
+"linear-gradient(135deg,#059669,#34D399)"
+];
+
+const COLORS_P = [
+"linear-gradient(135deg,#DB2777,#F472B6)",
+"linear-gradient(135deg,#D97706,#FCD34D)",
+"linear-gradient(135deg,#9333EA,#C084FC)"
+];
+
+/* =========================
+   JADWAL
+========================= */
+
+const JADWAL = [
+
+{
+hari:"Sen",
+mapel:"Kejuruan TJKT",
+guru:"Pak Nurrohman",
+jam:"07.00 - 13.40",
+color:"#4F46E5"
+},
+
+{
+hari:"Sel",
+mapel:"PKK",
+guru:"Bu Hani",
+jam:"07.20 - 09.40",
+color:"#16A085",
+},
+
+{
+hari:"Sel",
+mapel:"Tahsin",
+guru:"Bu Vita",
+jam:"09.40 - 10.35",
+color:"#16A085",
+},
+
+{
+hari:"Sel",
+mapel:"Agama",
+guru:"Pak Miftah",
+jam:"10.35 - 13.35",
+color:"#16A085",
+},
+
+{
+hari:"Rab",
+mapel:"B jawa",
+guru:"Bu Lisa",
+jam:"07.20 - 08.20",
+color:"#D97706"
+},
+
+{
+hari:"Rab",
+mapel:"Matematika",
+guru:"Bu Rufa",
+jam:"08.20 - 10.35",
+color:"#D97706"
+},
+
+{
+hari:"Rab",
+mapel:"Kejuruan TJKT",
+guru:"Pak Nurohman",
+jam:"10.35 - 13.05",
+color:"#D97706"
+},
+
+{
+hari:"Rab",
+mapel:"B Indonesia",
+guru:"Bu Amalia",
+jam:"13.05 - 13.45",
+color:"#D97706"
+},
+
+{
+hari:"Kam",
+mapel:"Bahasa Inggris",
+guru:"Pak Edy",
+jam:"07.20 - 09.00",
+color:"#DB2777"
+},
+
+{
+hari:"Kam",
+mapel:"Kejuruan TJKT",
+guru:"Pak Nurohman",
+jam:"09.00 - 13.45",
+color:"#DB2777"
+},
+
+{
+hari:"Jum",
+mapel:"B Indonesia",
+guru:"Bu Amalia",
+jam:"07.20 - 08.20",
+color:"#7C3AED"
+},
+
+{
+hari:"Jum",
+mapel:"PPKN",
+guru:"Bu Pelangi",
+jam:"08.20 - 09.40",
+color:"#7C3AED"
+},
+
+{
+hari:"Jum",
+mapel:"Sejarah",
+guru:"Bu Rufa",
+jam:"09.40 - 11.15",
+color:"#7C3AED"
+},
+
+{
+hari:"Sab",
+mapel:"PJOK",
+guru:"Pak Bani",
+jam:"07.40 - 09.40",
+color:"#2980B9"
+},
+
+{
+hari:"Sab",
+mapel:"Mapil",
+guru:"Pak Yoga",
+jam:"09.40 - 13.05",
+color:"#2980B9"
+},
+
+
+
+];
+
+/* =========================
+   FUNCTIONS
+========================= */
+
+function getInitials(nama){
+  return nama
+    .split(" ")
+    .map(x => x[0])
+    .join("")
+    .toUpperCase();
+}
+
+function getBadge(s){
+
+  if(s.jabatan === "ketua"){
+    return `<span class="siswa-badge" style="background:#EDE9FE;color:#4C1D95">Ketua</span>`;
+  }
+
+  if(s.jabatan === "sekretaris"){
+    return `<span class="siswa-badge" style="background:#FCE7F3;color:#831843">Sekretaris</span>`;
+  }
+
+  if(s.jabatan === "bendahara"){
+    return `<span class="siswa-badge" style="background:#FEF3C7;color:#78350F">Bendahara</span>`;
+  }
+
+  return "";
+}
+
+function renderCard(s){
+
+  return `
+  <div class="siswa-card">
+
+    <div class="siswa-photo">
+      <img
+        src="${s.foto}"
+        alt="${s.nama}"
+        loading="lazy"
+        onerror="this.src='images/default.jpg'"
+      >
+    </div>
+
+    <div class="siswa-info">
+
+      <div class="siswa-name">
+        ${s.nama}
+      </div>
+
+      <div class="siswa-nis">
+        NIS: ${s.nis}
+      </div>
+
+      ${getBadge(s)}
+
+    </div>
+
+  </div>
+  `;
+}
+
+function showPage(pageId, tab){
+
+  document.querySelectorAll(".page")
+  .forEach(p => p.classList.remove("active"));
+
+  document.getElementById("page-" + pageId)
+  .classList.add("active");
+
+  document.querySelectorAll(".tab")
+  .forEach(t => t.classList.remove("active"));
+
+  tab.classList.add("active");
+}
+
+function renderAllSiswa(){
+
+  document.getElementById("all-siswa")
+  .innerHTML = SISWA.map(renderCard).join("");
+
+  document.getElementById("siswa-count")
+  .textContent = `Menampilkan ${SISWA.length} siswa`;
+}
+
+function renderPreviewSiswa(){
+
+  document.getElementById("preview-siswa")
+  .innerHTML = SISWA.slice(0,6).map(renderCard).join("");
+}
+
+function filterSiswa(){
+
+  const keyword = document.getElementById("search-siswa").value.toLowerCase();
+
+  const filtered = SISWA.filter(s =>
+    s.nama.toLowerCase().includes(keyword) ||
+    s.nis.includes(keyword)
+  );
+
+  document.getElementById("all-siswa")
+  .innerHTML = filtered.map(renderCard).join("");
+}
+
+function renderJadwal(){
+
+  const list = document.getElementById("jadwal-list");
+
+  list.innerHTML = JADWAL.map(j => `
+    <div class="jadwal-item">
+
+      <div class="jadwal-day" style="background:${j.color}">
+        ${j.hari}
+      </div>
+
+      <div class="jadwal-detail">
+
+        <div class="jadwal-mapel">
+          ${j.mapel}
+        </div>
+
+        <div class="jadwal-guru">
+          ${j.guru}
+        </div>
+
+      </div>
+
+      <div class="jadwal-time">
+        ${j.jam}
+      </div>
+
+    </div>
+  `).join("");
+}
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = () => {
+  renderPreviewSiswa();
+  renderAllSiswa();
+  renderJadwal();
+};
+
+
+</script>
+
+</body>
+</html>
